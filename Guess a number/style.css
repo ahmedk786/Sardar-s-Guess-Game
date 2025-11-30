@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Animated Gradient Background */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #5b00ff, #ff0099, #0099ff, #5b00ff);
+  background-size: 400% 400%;
+  animation: magicGradient 10s infinite;
+  overflow: hidden;
+}
+
+@keyframes magicGradient {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 100%; }
+}
+
+/* Glass UI */
+.container {
+  width: 95%;
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(255,255,255,0.25);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.title {
+  text-align: center;
+  color: #fff;
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #ffffffaa;
+}
+
+/* Inputs and Buttons */
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+}
+
+button {
+  background: #ffffff;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ffe6ff;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.player-box {
+  width: 48%;
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  box-shadow: 0 0 20px #ffffff55;
+}
+
+.turn, .message {
+  text-align: center;
+  color: #fff;
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Magical Floating Bubbles */
+.bubbles span {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: floatUp 8s infinite ease-in;
+}
+
+.bubbles span:nth-child(odd) {
+  background: rgba(255,255,255,0.2);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(150vh) scale(0.5);
+  }
+  to {
+    transform: translateY(-10vh) scale(1.4);
+  }
+}
+
+/* Random Position Bubbles */
+.bubbles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.bubbles span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.bubbles span:nth-child(3) { left: 45%; animation-delay: 1s; }
+.bubbles span:nth-child(4) { left: 60%; animation-delay: 3s; }
+.bubbles span:nth-child(5) { left: 75%; animation-delay: 1.5s; }
+.bubbles span:nth-child(6) { left: 90%; animation-delay: 0.5s; }
+.bubbles span:nth-child(7) { left: 35%; animation-delay: 4s; }
+.bubbles span:nth-child(8) { left: 55%; animation-delay: 2.5s; }
+
+/* Victory Animation */
+#victory-screen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: none;
+  background: url('https://i.imgur.com/3xS6bjd.gif') center/cover no-repeat;
+  animation: victoryFade 2s ease forwards;
+}
+
+@keyframes victoryFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .title { font-size: 2rem; }
+  button, input { font-size: 0.9rem; }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sardar Guess Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Victory Animation -->
+  <div id="victory-screen"></div>
+
+  <!-- Floating Magical Bubbles -->
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+    <h1 class="title">🎯 Sardar Guess Game</h1>
+
+    <!-- Name Enter Section -->
+    <div class="player-setup" id="name-area">
+      <input type="text" id="player1" placeholder="Enter Player 1 Name">
+      <input type="text" id="player2" placeholder="Enter Player 2 Name">
+      <button id="start-btn">Start Game</button>
+    </div>
+
+    <!-- Game Dashboard -->
+    <div id="dashboard" class="hidden">
+      <div class="scoreboard">
+        <div class="player-box">
+          <h2 id="p1-name">Player 1</h2>
+          <p>Score: <span id="p1-score">0</span></p>
+        </div>
+
+        <div class="player-box">
+          <h2 id="p2-name">Player 2</h2>
+          <p>Score: <span id="p2-score">0</span></p>
+        </div>
+      </div>
+
+      <div class="game-area">
+        <p id="turn-display" class="turn">Player turn...</p>
+
+        <input type="number" id="guess" min="1" max="10" placeholder="Guess 1 - 10">
+
+        <button id="guess-btn">Submit Guess</button>
+
+        <p id="message" class="message"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
